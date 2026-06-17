@@ -1,0 +1,13 @@
+source,target,relation,source_db,sign
+EGFR,BRAF,activates,Reactome,activation
+TNF,IL6,stimulates,STRING,activation
+TP53,AKT1,inhibits,Signor,inhibition
+BRAF,MAPK_pathway,participates_in,GO,
+AKT1,PI3K_pathway,participates_in,GO,
+EGFR,NSCLC,implicated_in,DisGeNET,association
+TP53,BreastCA,mutated_in,DisGeNET,association
+IL6,Inflammation,mediates,Reactome,activation
+TNF,Inflammation,mediates,Reactome,activation
+BRAF,NSCLC,mutated_in,DisGeNET,association
+AKT1,NSCLC,implicated_in,DisGeNET,association
+IL6,NSCLC,associated_with,STRING,

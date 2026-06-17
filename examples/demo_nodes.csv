@@ -1,0 +1,12 @@
+node_id,node_type,name
+EGFR,protein,Epidermal growth factor receptor
+TP53,protein,Cellular tumor antigen p53
+BRAF,protein,Serine/threonine-protein kinase B-raf
+TNF,protein,Tumor necrosis factor
+IL6,protein,Interleukin-6
+AKT1,protein,RAC-alpha serine/threonine-protein kinase
+NSCLC,disease,Non-small cell lung cancer
+BreastCA,disease,Breast cancer
+Inflammation,process,Inflammatory response
+MAPK_pathway,pathway,MAPK signaling pathway
+PI3K_pathway,pathway,PI3K-Akt signaling pathway
