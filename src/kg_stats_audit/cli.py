@@ -1,17 +1,16 @@
 """Typer CLI for kg-stats-audit. Entry-point script: kg-audit."""
 
-from typing import Optional
 
 import typer
 from rich.console import Console
 from rich.table import Table
 
 from kg_stats_audit.core import (
+    compute_node_degrees,
     count_edges_by_relation,
     count_edges_by_source_db,
     count_nodes_by_type,
     count_signed_vs_unsigned,
-    compute_node_degrees,
     find_isolated_nodes,
     generate_audit_report,
 )
@@ -58,16 +57,16 @@ def audit(
     sign_col: str = typer.Option(
         "sign", "--sign-col", help="Column name for edge sign."
     ),
-    out: Optional[str] = typer.Option(
+    out: str | None = typer.Option(
         None, "--out", "-o", help="Path for markdown audit report output."
     ),
-    degrees_out: Optional[str] = typer.Option(
+    degrees_out: str | None = typer.Option(
         None, "--degrees-out", help="Path for degree CSV output."
     ),
-    types_out: Optional[str] = typer.Option(
+    types_out: str | None = typer.Option(
         None, "--types-out", help="Path for node type counts CSV output."
     ),
-    relations_out: Optional[str] = typer.Option(
+    relations_out: str | None = typer.Option(
         None, "--relations-out", help="Path for edge relation counts CSV output."
     ),
 ) -> None:

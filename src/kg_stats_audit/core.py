@@ -1,11 +1,10 @@
 """Core KG audit logic: node/edge stats, degree, isolated nodes, sign analysis."""
 
-from typing import Dict, List
 
 import pandas as pd
 
 
-def count_nodes_by_type(df: pd.DataFrame, type_col: str = "node_type") -> Dict[str, int]:
+def count_nodes_by_type(df: pd.DataFrame, type_col: str = "node_type") -> dict[str, int]:
     """Count nodes by type.
 
     Returns dict: {type_name: count}.
@@ -16,7 +15,7 @@ def count_nodes_by_type(df: pd.DataFrame, type_col: str = "node_type") -> Dict[s
     return {str(k): int(v) for k, v in counts.items()}
 
 
-def count_edges_by_relation(df: pd.DataFrame, relation_col: str = "relation") -> Dict[str, int]:
+def count_edges_by_relation(df: pd.DataFrame, relation_col: str = "relation") -> dict[str, int]:
     """Count edges by relation type.
 
     Returns dict: {relation: count}.
@@ -27,7 +26,7 @@ def count_edges_by_relation(df: pd.DataFrame, relation_col: str = "relation") ->
     return {str(k): int(v) for k, v in counts.items()}
 
 
-def count_edges_by_source_db(df: pd.DataFrame, db_col: str = "source_db") -> Dict[str, int]:
+def count_edges_by_source_db(df: pd.DataFrame, db_col: str = "source_db") -> dict[str, int]:
     """Count edges by source database.
 
     Returns dict: {source_db: count}.
@@ -38,7 +37,7 @@ def count_edges_by_source_db(df: pd.DataFrame, db_col: str = "source_db") -> Dic
     return {str(k): int(v) for k, v in counts.items()}
 
 
-def count_signed_vs_unsigned(df: pd.DataFrame, sign_col: str = "sign") -> Dict[str, int]:
+def count_signed_vs_unsigned(df: pd.DataFrame, sign_col: str = "sign") -> dict[str, int]:
     """Count signed vs unsigned edges.
 
     Returns dict with 'signed', 'unsigned', 'total' keys.
@@ -80,7 +79,7 @@ def compute_node_degrees(
     return result
 
 
-def find_isolated_nodes(degree_df: pd.DataFrame, node_id_col: str = "node_id") -> List[str]:
+def find_isolated_nodes(degree_df: pd.DataFrame, node_id_col: str = "node_id") -> list[str]:
     """Find nodes with zero total degree.
 
     Returns list of node IDs.

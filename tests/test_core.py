@@ -4,15 +4,14 @@ import pandas as pd
 import pytest
 
 from kg_stats_audit.core import (
-    count_nodes_by_type,
+    compute_node_degrees,
     count_edges_by_relation,
     count_edges_by_source_db,
+    count_nodes_by_type,
     count_signed_vs_unsigned,
-    compute_node_degrees,
     find_isolated_nodes,
     generate_audit_report,
 )
-
 
 # ---------------------------------------------------------------------------
 # Fixtures
