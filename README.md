@@ -1,16 +1,33 @@
-# kg-stats-audit
+<div align="center">
 
-> Audit knowledge-graph structure with node/edge statistics.
+# 📊 kg-stats-audit
 
-`kg-stats-audit` reads a node CSV and an edge CSV and produces a
-comprehensive structural audit: node-type counts, edge-relation counts,
-source-database breakdown, signed-vs-unsigned edge analysis, degree
-distribution, and isolated-node detection.
+**Audit knowledge-graph structure with node/edge statistics.**
 
-## Quick start
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-38bdf8)](https://www.python.org/)
+[![Tests](https://github.com/SaveenaSolanki/kg-stats-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/SaveenaSolanki/kg-stats-audit/actions/workflows/tests.yml)
+[![Last Commit](https://img.shields.io/github/last-commit/SaveenaSolanki/kg-stats-audit)](https://github.com/SaveenaSolanki/kg-stats-audit)
+[![Repo Size](https://img.shields.io/github/repo-size/SaveenaSolanki/kg-stats-audit)](https://github.com/SaveenaSolanki/kg-stats-audit)
+[![Part of CompBio Toolkit Suite](https://img.shields.io/badge/CompBio%20Toolkit%20Suite-Core%20Tool-8b5cf6)](https://github.com/SaveenaSolanki/compbio-toolkit-suite)
+
+</div>
+
+---
+
+## Overview
+
+`kg-stats-audit` reads a node CSV and an edge CSV and produces a comprehensive structural
+audit: node-type counts, edge-relation counts, source-database breakdown,
+signed-vs-unsigned edge analysis, degree distribution, and isolated-node detection —
+everything you need to sanity-check a biomedical knowledge graph before modeling.
+
+## Quick Start
 
 ```bash
-# Install
+# From source (recommended for now)
+git clone https://github.com/SaveenaSolanki/kg-stats-audit.git
+cd kg-stats-audit
 pip install -e ".[dev]"
 
 # Run with example data
@@ -26,7 +43,9 @@ Or use the bundled shell script:
 bash examples/run_demo.sh
 ```
 
-## CLI reference
+> PyPI release is planned. For now, install from source.
+
+## CLI Reference
 
 ```
 Usage: kg-audit audit [OPTIONS]
@@ -47,33 +66,27 @@ Options:
   --relations-out TEXT       Edge-relation counts CSV output path
 ```
 
-## Expected CSV formats
+## Expected CSV Formats
 
 ### Nodes CSV
 
 | Column       | Description                          |
-|-------------|--------------------------------------|
-| `node_id`   | Unique node identifier               |
-| `node_type` | Semantic type (protein, disease, …)  |
-| `name`      | Human-readable label (optional)      |
+|--------------|--------------------------------------|
+| `node_id`    | Unique node identifier               |
+| `node_type`  | Semantic type (protein, disease, …)  |
+| `name`       | Human-readable label (optional)      |
 
 ### Edges CSV
 
-| Column      | Description                              |
-|------------|------------------------------------------|
-| `source`   | Source node ID                           |
-| `target`   | Target node ID                           |
-| `relation` | Relationship type (activates, inhibits,…)|
-| `source_db`| Provenance database (Reactome, STRING,…) |
-| `sign`     | Sign / polarity (activation, inhibition,…); may be empty |
+| Column      | Description                               |
+|-------------|-------------------------------------------|
+| `source`    | Source node ID                            |
+| `target`    | Target node ID                            |
+| `relation`  | Relationship type (activates, inhibits, …)|
+| `source_db` | Provenance database (Reactome, STRING, …) |
+| `sign`      | Sign / polarity (activation, inhibition, …); may be empty |
 
 All column names are configurable via CLI options.
-
-## Non-sensitive data statement
-
-This tool operates on user-supplied knowledge-graph CSV files. It does
-**not** ship with, download, or access any private or sensitive data.
-No telemetry is collected. All processing happens locally.
 
 ## Requirements
 
@@ -82,10 +95,19 @@ No telemetry is collected. All processing happens locally.
 - typer ≥ 0.9.0
 - rich ≥ 13.0.0
 
-## Non-Sensitive Data Statement
+## Development
 
-This repository contains generic utility code and toy/public-data examples only. It does not include unpublished datasets, internal lab data, trained models, manuscript-specific results, or confidential project assets.
+```bash
+pytest
+ruff check src/ tests/
+```
+
+## Data & Privacy
+
+This tool operates on user-supplied knowledge-graph CSV files. It does **not** ship with,
+download, or access any private or sensitive data. No telemetry is collected. All processing
+happens locally.
 
 ## License
 
-MIT
+[MIT](LICENSE) — part of the [CompBio Toolkit Suite](https://github.com/SaveenaSolanki/compbio-toolkit-suite).
