@@ -5,7 +5,7 @@
 **Audit knowledge-graph structure with node/edge statistics.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-38bdf8)](https://www.python.org/)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-ac946f)](https://www.python.org/)
 [![Tests](https://github.com/SaveenaSolanki/kg-stats-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/SaveenaSolanki/kg-stats-audit/actions/workflows/tests.yml)
 [![Last Commit](https://img.shields.io/github/last-commit/SaveenaSolanki/kg-stats-audit)](https://github.com/SaveenaSolanki/kg-stats-audit)
 [![Repo Size](https://img.shields.io/github/repo-size/SaveenaSolanki/kg-stats-audit)](https://github.com/SaveenaSolanki/kg-stats-audit)
